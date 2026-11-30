@@ -121,13 +121,13 @@ const two = (n: number) => String(n).padStart(2, "0")
       <nav class="pager" aria-label={pagerLabel}>
         <Marks />
         {prev && (
-          <a href={prev.href} class="pager-link" {...transitionAttrs(prev.transition, prev.href)}>
+          <a href={prev.href} class="pager-link" data-pager="prev" {...transitionAttrs(prev.transition, prev.href)}>
             <span class="pager-label">{t.prev}</span>
             <span class="pager-name">{prev.name}</span>
           </a>
         )}
         {next && (
-          <a href={next.href} class="pager-link next" {...transitionAttrs(next.transition, next.href)}>
+          <a href={next.href} class="pager-link next" data-pager="next" {...transitionAttrs(next.transition, next.href)}>
             <span class="pager-label">{t.next}</span>
             <span class="pager-name">{next.name}</span>
           </a>
@@ -142,6 +142,21 @@ const two = (n: number) => String(n).padStart(2, "0")
 <script>
   import type { Lang } from "../../i18n/ui"
   import { timeAgo } from "../../utils/dates"
+
+  // ← and → go to the previous and next article, like the links at the bottom.
+  // Not while typing, inside a code block (arrows scroll it), or with a menu,
+  // the terminal or an image open.
+  addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
+    const target = event.target as Element
+    if (target.closest("input, textarea, select, pre, [contenteditable]")) return
+    if (document.querySelector("dialog[open], [data-command-menu]:not([hidden]), [data-terminal]:not([hidden])")) return
+    const link = document.querySelector<HTMLAnchorElement>(`[data-pager="${event.key === "ArrowLeft" ? "prev" : "next"}"]`)
+    if (!link) return
+    event.preventDefault()
+    link.click()
+  })
 
   const share = document.querySelector<HTMLButtonElement>("[data-share]")
   // Touch devices with a share sheet get it; elsewhere the button copies the link.
