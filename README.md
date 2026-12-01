@@ -13,7 +13,7 @@ npm run build    # type-checks, builds to dist/ and makes the CV PDFs (needs Chr
 npm run check:links  # checks that no internal link in dist/ is broken
 ```
 
-## Where things live:
+## Where things live
 
 | What | File |
 | --- | --- |
@@ -27,6 +27,16 @@ npm run check:links  # checks that no internal link in dist/ is broken
 | Activity numbers (GitHub, npm) | `src/utils/activity.ts` |
 | CV: what only the CV shows (name, phone, profile, education, job bullets) | `src/data/resume.ts` |
 | CV layout | `src/components/pages/CvPage.astro` |
+| Article template (hero, data strip, contents, share, Previous / Next) | `src/components/internal/Article.astro` |
+| MDX components (`Section`, `Figure`, code blocks, links…) | `src/components/mdx/` |
+| ⌘K menu | `src/components/CommandMenu.astro` |
+| ⌘K text search index | `src/utils/search.ts` → `/search/<lang>.json` |
+| Terminal | `src/components/Terminal.astro`, data in `src/utils/terminal.ts` → `/terminal/<lang>.json` |
+| RSS feeds | `src/utils/rss.ts` → `/rss.xml`, `/es/rss.xml` |
+| Search engine data (JSON-LD) | `src/utils/structuredData.ts` |
+| Theme, language switch, smooth scroll | `src/scripts/` |
+| Link preview images | `src/utils/ogImage.ts` |
+| Build and deploy | `.github/workflows/deploy.yml` |
 
 Values that change with the language are written as `{ en: "…", es: "…" }`; plain strings are shared by both.
 
