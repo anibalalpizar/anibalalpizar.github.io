@@ -124,6 +124,23 @@ Inside a `<Section>`, besides paragraphs and the components above, posts can use
 | ← → Home End | Activity chart (home) | Moves through the weeks once the chart has focus. |
 | Tab | Any page | The first Tab shows "Skip to content", which jumps past the header. |
 
+## The terminal
+
+A small shell over the site's own data. `help` lists the main commands; a few more work without being listed.
+
+| Command | What it does |
+| --- | --- |
+| `whoami`, `ls`, `experience`, `stack`, `contact` | Print that part of the site. `cat <name>` does the same. |
+| `projects [word]`, `blog [word]` | List projects or posts, filtered by a word. |
+| `open <name>` | Opens a project, case study, post or link (`github`, `cv.pdf`, `rss.xml`…). |
+| `cd <section>` | Goes to a home section, `blog`, `projects` or `~`. |
+| `cv`, `theme [light\|dark]`, `lang [en\|es]`, `clear`, `exit` | Download the CV, switch theme or language, clear, close. |
+| `pwd`, `date`, `echo`, `history`, `sudo` | Not in `help`, for people who try them. |
+
+Tab completes commands and the word after `open`, `cd`, `cat`, `theme` and `lang`; ↑ ↓ walk the history (kept for the session); Ctrl+L clears. A mistyped command gets a suggestion ("Did you mean help?") when it is one or two letters away from a real one.
+
+To add a command, add a function to `commands` in `src/components/Terminal.astro`. To list it in `help`, add its description to `terminal.commands` in both languages of `src/i18n/ui.ts`. Completion and typo suggestions pick it up on their own.
+
 ## The CV
 
 The CV isn't edited by hand. `npm run build` lays it out from the site's data (jobs, dates, stack and links from `site.ts`, the rest from `resume.ts`) and prints it with Chrome to `/Aníbal_CV.pdf` and `/es/Aníbal_CV.pdf` (`scripts/build-cv.mjs`). A new job or skill on the site is on the CV in the next build. Chrome is found in the usual places; set `CHROME_PATH` if it's somewhere else. `npm run dev` doesn't make the PDFs.
