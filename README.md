@@ -126,6 +126,14 @@ Nothing to write for these; `src/components/internal/Article.astro` and the MDX 
 - **Dates.** "1 week ago" next to the date is refreshed in the browser, so it doesn't go stale between builds.
 - **Printing.** Black on white, without the header, menus or buttons; links to other sites are printed with their address.
 
+## RSS
+
+There is one feed per language: `/rss.xml` and `/es/rss.xml` (`src/utils/rss.ts`, built with `@astrojs/rss`). Pages announce them in `<head>`, so feed readers find them from the site's address, and the footer, the ⌘K menu and the terminal (`open rss`) link to them.
+
+Each item carries the post's full text, not only its description, so it can be read inside the feed reader. The posts are rendered to HTML with Astro's container API, the same components as on the page, and then cleaned for feed readers: no scripts, buttons, frame marks, classes or styles, figures numbered, and every link and image made absolute. The channel also has the site's logo and its own address (`atom:link`), which validators expect.
+
+Browsers show a feed as raw XML; it's meant for feed readers (Inoreader, Feedly, NetNewsWire…), not for reading in a tab. Styling it with XSLT was tried and dropped: browsers are removing XSLT support.
+
 ## Keyboard shortcuts
 
 | Keys | Where | What it does |
