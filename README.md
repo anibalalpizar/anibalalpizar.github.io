@@ -188,14 +188,14 @@ The CV isn't edited by hand. `npm run build` lays it out from the site's data (j
 
 ## Deploy
 
-Every push to `master` builds the site and publishes it to GitHub Pages (`.github/workflows/deploy.yml`). The sitemap, the RSS feeds (`/rss.xml` and `/es/rss.xml`), the link preview images and the `/about` redirect are generated during the build.
+Every push to `master` builds the site and publishes it to GitHub Pages (`.github/workflows/deploy.yml`). Before publishing, `npm run check:links` checks every internal link in the build; a broken one stops the deploy and the site online stays as it was. The sitemap, the RSS feeds (`/rss.xml` and `/es/rss.xml`), the link preview images and the `/about` redirect are generated during the build.
 
 The home page's Activity section (GitHub contributions and latest push, npm downloads) and the download counts on the project cards are fetched during the build too, so the site also rebuilds once a day, scheduled for 02:23 Costa Rica time (GitHub often starts scheduled runs a few hours late). If GitHub or npm can't be reached:
 
 - On a push or a local build, that part is left out and the rest of the site is published.
 - On the nightly rebuild, the run stops and the site online keeps the previous day's numbers.
 
-GitHub pauses scheduled workflows in repositories without commits for 60 days; it sends an email first, and any commit turns it back on.
+GitHub turns off scheduled workflows in repositories with no activity for 60 days. The workflow's `keepalive` job enables itself again after each nightly run, which restarts that count, so the rebuild keeps running without filler commits. It can also be started by hand from the Actions tab ("Run workflow").
 
 ## License
 
