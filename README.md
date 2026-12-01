@@ -136,6 +136,16 @@ Nothing to write for these; `src/components/internal/Article.astro` and the MDX 
 - **Dates.** "1 week ago" next to the date is refreshed in the browser, so it doesn't go stale between builds.
 - **Printing.** Black on white, without the header, menus or buttons; links to other sites are printed with their address.
 
+## Search engines and link previews
+
+Everything here is generated from the content; nothing to fill in per page.
+
+- **Link previews.** Each post and case study gets its own 1200×630 image (`/og/<lang>/….png`), drawn at build time with Satori from the title (`src/utils/ogImage.ts`). Pages set the Open Graph and Twitter tags that point to it.
+- **Structured data.** A JSON-LD block tells search engines who the site is about (Person, with GitHub and LinkedIn), and what each page is: a profile on the home page, a `BlogPosting` or `Article` with its date, and a breadcrumb trail (Aníbal Alpízar › Blog › post) that results can show instead of the URL (`src/utils/structuredData.ts`).
+- **Sitemap.** `/sitemap-index.xml`, without the 404, `/about` and CV pages. Posts and case studies carry their publication date as `lastmod`, read from the front matter in `astro.config.mjs` (collections aren't available while the config loads).
+- **Not for indexing.** `robots.txt` keeps out `/search/` and `/terminal/`, the JSON files the ⌘K menu and the terminal fetch.
+- **Home screen.** `site.webmanifest` gives the name and the icons (`icon-192.png`, `icon-512.png`) for Android; iOS uses `apple-touch-icon.png`.
+
 ## RSS
 
 There is one feed per language: `/rss.xml` and `/es/rss.xml` (`src/utils/rss.ts`, built with `@astrojs/rss`). Pages announce them in `<head>`, so feed readers find them from the site's address, and the footer, the ⌘K menu and the terminal (`open rss`) link to them.
