@@ -113,6 +113,17 @@ Inside a `<Section>`, besides paragraphs and the components above, posts can use
 | `- item` / `1. item` | A list with "+" marks / a numbered list ("01."). |
 | `> text` | A quote. |
 
+## Keyboard shortcuts
+
+| Keys | Where | What it does |
+| --- | --- | --- |
+| ⌘K / Ctrl+K | Everywhere | Opens or closes the menu: pages, sections, links, theme, language, and a search inside the text of every post, case study and project. ↑ ↓ move, Enter opens, Esc clears the search and then closes. |
+| `` ` `` or `~` | Everywhere | Opens the terminal (also from the ⌘K menu). Type `help` for its commands. |
+| ← / → | Posts and case studies | Previous / next article, like the links at the bottom. Ignored while typing, inside a code block, or with a menu or image open. |
+| `/` | `/projects` | Jumps to the search box. Esc clears it. |
+| ← → Home End | Activity chart (home) | Moves through the weeks once the chart has focus. |
+| Tab | Any page | The first Tab shows "Skip to content", which jumps past the header. |
+
 ## The CV
 
 The CV isn't edited by hand. `npm run build` lays it out from the site's data (jobs, dates, stack and links from `site.ts`, the rest from `resume.ts`) and prints it with Chrome to `/Aníbal_CV.pdf` and `/es/Aníbal_CV.pdf` (`scripts/build-cv.mjs`). A new job or skill on the site is on the CV in the next build. Chrome is found in the usual places; set `CHROME_PATH` if it's somewhere else. `npm run dev` doesn't make the PDFs.
