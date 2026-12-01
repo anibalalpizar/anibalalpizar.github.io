@@ -113,6 +113,19 @@ Inside a `<Section>`, besides paragraphs and the components above, posts can use
 | `- item` / `1. item` | A list with "+" marks / a numbered list ("01."). |
 | `> text` | A quote. |
 
+### What every post and case study gets
+
+Nothing to write for these; `src/components/internal/Article.astro` and the MDX components add them:
+
+- **Contents.** With three or more `<Section>`s, a numbered list of them goes under the data strip. The ⌘K menu lists them too, under "On this page".
+- **Section links.** Each section heading links to itself (`#the-problem-with-process-env`); a `#` shows on hover. The anchor is made from the title (`src/utils/sections.ts`), so renaming a section changes its link.
+- **Reading progress.** A 2px line across the top that fills as the page scrolls. Pure CSS (a scroll-driven animation); browsers without it simply don't show it.
+- **Share.** A button at the end: the phone's share sheet where there is one, otherwise it copies the link.
+- **Images.** On larger screens a figure opens over the page (Esc or a click closes it), with a link to the original file. Phones open the original in a new tab, where it can be pinched.
+- **Links.** Links to other sites in the text open in a new tab (`src/components/mdx/Link.astro`).
+- **Dates.** "1 week ago" next to the date is refreshed in the browser, so it doesn't go stale between builds.
+- **Printing.** Black on white, without the header, menus or buttons; links to other sites are printed with their address.
+
 ## Keyboard shortcuts
 
 | Keys | Where | What it does |
