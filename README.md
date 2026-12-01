@@ -197,6 +197,18 @@ The home page's Activity section (GitHub contributions and latest push, npm down
 
 GitHub turns off scheduled workflows in repositories with no activity for 60 days. The workflow's `keepalive` job enables itself again after each nightly run, which restarts that count, so the rebuild keeps running without filler commits. It can also be started by hand from the Actions tab ("Run workflow").
 
+## Things to know before changing the code
+
+Lessons from bugs that already happened once:
+
+- **Check the production build, not only `npm run dev`.** The dev server doesn't minify CSS or make the CV PDFs. For anything visual, run `npm run build && npm run preview` before pushing.
+- **CSS animations: write the longhands.** The minifier folds `animation` and `animation-timeline` into one shorthand that browsers reject, and the reading progress bar stopped moving on the live site. `Article.astro` writes `animation-name`, `animation-timing-function`… one by one for that reason.
+- **No Markdown plugins in `astro.config.mjs`.** Astro 7 renders Markdown with Sätteri; `markdown.rehypePlugins` and `remarkPlugins` need the old `@astrojs/markdown-remark` package. To change how a Markdown element renders, map it to a component in `src/components/mdx/index.ts`, as `pre` (code blocks) and `a` (links) are.
+- **Accent ranges as escapes.** Code that strips accents uses `/[\u0300-\u036f]/`. Typed as the characters themselves the range is invisible and some editors mangle it; keep the `\u` escapes.
+- **Trailing slashes.** `trailingSlash: 'always'`: internal links end in `/` (`/blog/`, not `/blog`). The dev server rejects the other form, so a missing slash shows up before it ships.
+- **`compressHTML` stays on.** Astro 7's default removes whitespace between inline elements and glues words together ("Aníbal" + a link); the setting keeps the older, safe compression.
+- **Links to a piece of text** (`#:~:text=`, used by the ⌘K text results) only match whole words, and a `-` in them must be written `%2D`.
+
 ## License
 
 [MIT](LICENSE)
