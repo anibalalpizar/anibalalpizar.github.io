@@ -40,6 +40,16 @@ npm run check:links  # checks that no internal link in dist/ is broken
 
 Values that change with the language are written as `{ en: "…", es: "…" }`; plain strings are shared by both.
 
+## Two languages
+
+English pages live at `/…` and Spanish ones at `/es/…`, with the same path after that. How a visitor ends up in one or the other:
+
+- **First visit.** A browser set to Spanish is sent from an English page to the same page in Spanish, before anything is drawn (inline script in `src/layouts/Layout.astro`).
+- **A choice sticks.** Switching language with the EN / ES buttons, the ⌘K menu or the terminal saves it (`localStorage`), and from then on there are no automatic redirects. The new page opens at the same scroll position (`src/scripts/lang.ts`).
+- **Missing pages.** GitHub Pages answers every missing address with the English 404, `/es/` ones included; that page hands the address to the Spanish 404 (`?path=`) when it belongs there.
+
+Interface text is in `src/i18n/ui.ts`. The Spanish object is typed against the English one, so a missing or extra key fails the build. Every page also tells search engines about its other version (`hreflang`), and the sitemap pairs them.
+
 ## Writing a case study
 
 Each case is two MDX files with the same name, one in `en/` and one in `es/`. The page URL comes from `path` in the frontmatter, and the Experience row it belongs to from `exp` (an id in `site.ts`). The frontmatter is validated in `src/content.config.ts`, so a typo stops the build instead of publishing a broken page.
