@@ -13,6 +13,17 @@ npm run build    # type-checks, builds to dist/ and makes the CV PDFs (needs Chr
 npm run check:links  # checks that no internal link in dist/ is broken
 ```
 
+## What stops a build
+
+Mistakes that would publish a broken page fail `npm run build` instead, with a message that says where:
+
+- **Types** (`astro check`), including the interface text: the Spanish strings in `src/i18n/ui.ts` must have exactly the keys of the English ones.
+- **Front matter** (`src/content.config.ts`): dates as `YYYY-MM-DD`, a case study's `path` like `/2024/some-slug`, `facts` keys from a fixed list, at least one tag, and descriptions up to 160 characters (longer ones get cut off in search results).
+- **References**: a `<Figure>` whose image isn't in `src/assets`, or a case study whose `exp` isn't an `experience` id in `site.ts`.
+- **Links** (`npm run check:links`, run before every deploy): every internal link, file (CV, RSS, images), ⌘K target and absolute link to this site must exist in `dist/`. That includes each page's link to its other language, so a post or case study written in one language only is caught here. Links to other sites aren't checked; they can go down for reasons outside this repo.
+
+What no check catches: wording, a translation that says something different, and how something looks. Look at it in `npm run preview`.
+
 ## Where things live
 
 | What | File |
