@@ -50,6 +50,24 @@ English pages live at `/…` and Spanish ones at `/es/…`, with the same path a
 
 Interface text is in `src/i18n/ui.ts`. The Spanish object is typed against the English one, so a missing or extra key fails the build. Every page also tells search engines about its other version (`hreflang`), and the sitemap pairs them.
 
+## Adding a job or a project
+
+Both are entries in `src/data/site.ts`; every place that shows them reads from there.
+
+**A job** goes at the top of `experience` (newest first). `endDate: null` marks the current job: it's the one under the hero ("Currently"), in `whoami` and in the structured data. Add `casePath` when there is a case study for it: the row then links to it, and the order of `experience` is also the order of the case studies (Previous / Next, "Case study 01 / 04"). Jobs and stack are on the CV in the next build; the CV's bullets for a job are in `src/data/resume.ts`, under the same `id`.
+
+**A project** goes in `projects`. The fields that aren't obvious:
+
+| Field | What it does |
+| --- | --- |
+| `kind` | The label on the card ("Package", "Web app"…), from `kinds`. |
+| `category` | Its filter on `/projects`: `npm`, `web`, `api` or `tools`. |
+| `featured` | `1`–`4`: one of the four cards on the home page, in that position, and in the ⌘K menu. Without it, the project is only on `/projects`. |
+| `homeStack` | A shorter stack line for the home card, when the full `stack` is too long. |
+| `npm` | The package name: its downloads are fetched at build time and shown on the card and in the Activity section. |
+
+`/projects`, its search, the ⌘K text search and the terminal (`projects`, `open <id>`) pick up a new project on their own.
+
 ## Writing a case study
 
 Each case is two MDX files with the same name, one in `en/` and one in `es/`. The page URL comes from `path` in the frontmatter, and the Experience row it belongs to from `exp` (an id in `site.ts`). The frontmatter is validated in `src/content.config.ts`, so a typo stops the build instead of publishing a broken page.
