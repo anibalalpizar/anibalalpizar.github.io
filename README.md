@@ -68,6 +68,20 @@ Both are entries in `src/data/site.ts`; every place that shows them reads from t
 
 `/projects`, its search, the ⌘K text search and the terminal (`projects`, `open <id>`) pick up a new project on their own.
 
+## The Activity section
+
+The home page's section 03, built from live numbers in `src/utils/activity.ts`, fetched once per build:
+
+| What | Where it comes from |
+| --- | --- |
+| Contribution calendar, total and streaks | The HTML fragment GitHub's profile page loads (`github.com/users/<user>/contributions`). GitHub has no public API for it, so the code checks the shape of every day and throws rather than guessing if it changes. Streaks count days in Costa Rica time. |
+| Latest push | GitHub's public events API; left out if there was none in the last 90 days. `GITHUB_TOKEN`, when set, lifts the API's rate limit. |
+| npm downloads (all-time, per package, weekly chart) | The npm downloads API, a year per request for every package at once, from the first package's publish date. The same numbers are on the project cards. |
+
+Failed requests (busy servers, timeouts) are retried twice. A source that still fails is left out and the section shows the rest, with a warning in the build log. Set `ACTIVITY_REQUIRED=true` to make a failure stop the build instead; the nightly rebuild does, so the site keeps the previous numbers rather than losing a part.
+
+The numbers are as old as the last build: a day at most, thanks to the nightly rebuild (see Deploy).
+
 ## Writing a case study
 
 Each case is two MDX files with the same name, one in `en/` and one in `es/`. The page URL comes from `path` in the frontmatter, and the Experience row it belongs to from `exp` (an id in `site.ts`). The frontmatter is validated in `src/content.config.ts`, so a typo stops the build instead of publishing a broken page.
