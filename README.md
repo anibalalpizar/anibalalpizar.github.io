@@ -168,6 +168,14 @@ Nothing to write for these; `src/components/internal/Article.astro` and the MDX 
 - **Dates.** "1 week ago" next to the date is refreshed in the browser, so it doesn't go stale between builds.
 - **Printing.** Black on white, without the header, menus or buttons; links to other sites are printed with their address.
 
+## Theme and page transitions
+
+**Theme.** Dark is the default for everyone; the site doesn't follow the system setting. Light is only used after someone picks it (the header button, the ⌘K menu or `theme light` in the terminal), and the choice is saved. An inline script in `<head>` applies it before the page is drawn, so a light-theme visitor never sees a dark flash. The new theme spreads in a circle from the header button (`src/scripts/theme.ts`), and the phone's address bar colour follows it.
+
+**Page transitions.** Moving between pages uses the browser's cross-document view transitions; there is no client-side router. Elements that exist on both pages are animated from one to the other: an Experience row grows into its case study's title, a post's row into the post, Previous / Next into the article they open, and "Projects" on the home page into the `/projects` heading. The names that pair them are in `src/utils/transitions.ts`, and a script in `Layout.astro` hands them out only to elements on screen that go with the page on the other side; otherwise a row far down the page would fly across the screen.
+
+Both turn into an instant switch for people whose system asks for less motion, and for browsers without view transitions. Switching language skips the transition, since the page reopens at the same scroll position.
+
 ## Search engines and link previews
 
 Everything here is generated from the content; nothing to fill in per page.
