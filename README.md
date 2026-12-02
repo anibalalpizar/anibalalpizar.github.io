@@ -183,6 +183,19 @@ Browsers show a feed as raw XML; it's meant for feed readers (Inoreader, Feedly,
 | ← → Home End | Activity chart (home) | Moves through the weeks once the chart has focus. |
 | Tab | Any page | The first Tab shows "Skip to content", which jumps past the header. |
 
+## The ⌘K menu
+
+`src/components/CommandMenu.astro`. Its list is made at build time from the site's data: home sections, case studies, featured projects, posts, links (GitHub, LinkedIn, email, CV, RSS) and preferences (theme, language, terminal). On a post or case study its sections come first, under "On this page".
+
+Typing filters that list by label, and from two letters on it also searches inside the text of every post, case study and project ("Found in the text"):
+
+- Every word must appear; a page with the whole phrase ranks first, then the one where the first word appears most. Up to six results.
+- Accents don't matter ("articulo" finds "artículo"), and a dot between letters is optional ("nextjs" finds "Next.js").
+- A result shows the words around the match and opens the page scrolled to that text, highlighted (a link to a piece of text, `#:~:text=`).
+- The text comes from `/search/<lang>.json` (about 12 KB compressed). It's fetched when the pointer reaches the ⌘K button, or the first time the menu opens, so pages don't carry it for visitors who never search. Without it, the menu still filters its own list.
+
+To add an entry, add an object to `items` at the top of the file: `group` and `label` are what it shows, `action` what it does (`go` to a page, `jump` to a section, `open` a new tab, `mail`, `theme`, `language`, `terminal`) and `keywords` extra words it answers to.
+
 ## The terminal
 
 A small shell over the site's own data. `help` lists the main commands; a few more work without being listed.
