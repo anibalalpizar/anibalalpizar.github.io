@@ -196,6 +196,12 @@ Nothing to write for these; `src/components/internal/Article.astro` and the MDX 
 - **Dates.** "1 week ago" next to the date is refreshed in the browser, so it doesn't go stale between builds.
 - **Printing.** Black on white, without the header, menus or buttons; links to other sites are printed with their address.
 
+## Type and code
+
+**One typeface.** Everything, from headings to the CV and the link preview images, is set in Geist Mono. The site serves the font itself (`@fontsource-variable/geist-mono`) instead of loading it from Google Fonts, so text doesn't wait for a connection to another server. Only the Latin file is preloaded; other character sets are fetched if a page needs them. The link preview images use the static `@fontsource/geist-mono` files, since Satori can't read WOFF2.
+
+**Monochrome code.** Code blocks are highlighted by Shiki with its `css-variables` theme. `src/components/mdx/CodeBlock.astro` sets only the text and comment colours; the token variables are left unset, so every token falls back to the text colour and comments are muted. Code follows the light and dark themes with no colours of its own. The file name in the bar comes from `title="…"` after the language, read by a small transformer in `astro.config.mjs`. To give tokens colours, set the other `--astro-code-token-*` variables in `CodeBlock.astro`.
+
 ## Theme and page transitions
 
 **Theme.** Dark is the default for everyone; the site doesn't follow the system setting. Light is only used after someone picks it (the header button, the ⌘K menu or `theme light` in the terminal), and the choice is saved. An inline script in `<head>` applies it before the page is drawn, so a light-theme visitor never sees a dark flash. The new theme spreads in a circle from the header button (`src/scripts/theme.ts`), and the phone's address bar colour follows it.
