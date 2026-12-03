@@ -79,6 +79,14 @@ Both are entries in `src/data/site.ts`; every place that shows them reads from t
 
 `/projects`, its search, the ⌘K text search and the terminal (`projects`, `open <id>`) pick up a new project on their own.
 
+## The projects page
+
+`/projects` lists every project in `site.ts`, not only the four on the home page (`src/components/pages/ProjectsPage.astro`).
+
+- **Filters.** Tabs by `category` (npm, web, API, tools). Their counts follow the search, so they show where the results are.
+- **Search.** Looks in the name, description, stack, kind and category, as you type. Accents and dots between letters don't matter: "contrasenas" finds "contraseñas", "nextjs" finds "Next.js". `/` jumps to the box, Esc clears it.
+- **Shareable.** The search and the tab are kept in the address (`/projects/?q=astro&cat=web`), so a filtered view can be sent as a link. Each project row has its own anchor, `#p-<id>`, which the ⌘K text results use to open the page at that project.
+
 ## The Activity section
 
 The home page's section 03, built from live numbers in `src/utils/activity.ts`, fetched once per build:
