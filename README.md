@@ -87,6 +87,15 @@ Both are entries in `src/data/site.ts`; every place that shows them reads from t
 - **Search.** Looks in the name, description, stack, kind and category, as you type. Accents and dots between letters don't matter: "contrasenas" finds "contraseñas", "nextjs" finds "Next.js". `/` jumps to the box, Esc clears it.
 - **Shareable.** The search and the tab are kept in the address (`/projects/?q=astro&cat=web`), so a filtered view can be sent as a link. Each project row has its own anchor, `#p-<id>`, which the ⌘K text results use to open the page at that project.
 
+## The 404 page
+
+GitHub Pages serves `404.html` for any address that doesn't exist (`src/components/pages/NotFoundPage.astro`). Besides the way home and to `/projects`, it:
+
+- **Shows the address that failed**, so the visitor can spot a typo.
+- **Starts a search with it.** "Search the site" opens the ⌘K menu with the words of the address' last part already typed: `/blog/env-protector/` searches "env protector", which finds the post wherever it really is.
+- **Answers in the visitor's language.** GitHub only knows the English 404; it hands the address to `/es/404/?path=…` for `/es/` addresses and for visitors who read Spanish.
+- Is kept out of search results (`noindex`) and out of the sitemap.
+
 ## The Activity section
 
 The home page's section 03, built from live numbers in `src/utils/activity.ts`, fetched once per build:
