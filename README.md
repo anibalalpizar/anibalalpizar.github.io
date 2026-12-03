@@ -296,6 +296,32 @@ Lessons from bugs that already happened once:
 - **`compressHTML` stays on.** Astro 7's default removes whitespace between inline elements and glues words together ("Aníbal" + a link); the setting keeps the older, safe compression.
 - **Links to a piece of text** (`#:~:text=`, used by the ⌘K text results) only match whole words, and a `-` in them must be written `%2D`.
 
+## Commits
+
+One change per commit, so the history reads as a list of what changed and any one change can be reverted alone. The subject is an emoji and a short sentence in English, in the imperative, that says what the change does for the site rather than which files it touches:
+
+```
+🐛 Make the reading progress bar move on the live site
+```
+
+When the reason isn't obvious from the subject, as with most bug fixes, a body after a blank line explains what was wrong and why the fix works.
+
+The emojis in use:
+
+| Emoji | For |
+| --- | --- |
+| ✨ | A new feature |
+| 🐛 | A bug fix |
+| 🎨 | Style, layout or code tidying with no change in behaviour |
+| 📝 | Documentation |
+| 🌐 | Translations |
+| 📄 | The CV |
+| 👷 | The build and deploy workflow |
+| ⬆️ | Dependency updates |
+| ♿ | Accessibility |
+
+Smaller topics have their own, like 🔍 for search, 📡 for the RSS feed or ⌨️ for keyboard shortcuts; reuse the one already in the history for that topic.
+
 ## License
 
 [MIT](LICENSE)
