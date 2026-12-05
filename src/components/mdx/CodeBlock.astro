@@ -42,6 +42,10 @@ const label = title ?? (language && language !== "plaintext" ? language : "")
 
 <style>
   .code {
+    /* Shiki's css-variables theme paints each token with an --astro-code-token-*
+       variable. Only comments get one here; the rest stay unset on purpose, so
+       those tokens fall back to the inherited text colour and follow the theme.
+       Setting another token variable gives that kind of token its own colour. */
     --astro-code-foreground: var(--fg);
     --astro-code-background: transparent;
     --astro-code-token-comment: var(--muted);
