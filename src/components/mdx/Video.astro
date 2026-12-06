@@ -15,6 +15,8 @@ const watchUrl = `https://www.youtube.com/watch?v=${youtubeId}`
 <figure class="figure">
   <div class="plate">
     <div class="screen" data-video={youtubeId} data-title={caption}>
+      {/* maxresdefault only exists for videos uploaded in HD; for others YouTube
+          serves a small grey placeholder. hqdefault.jpg always exists, at 480×360. */}
       <img
         src={`https://i.ytimg.com/vi/${youtubeId}/maxresdefault.jpg`}
         alt=""
@@ -39,6 +41,8 @@ const watchUrl = `https://www.youtube.com/watch?v=${youtubeId}`
 
 <script>
   // Facade: YouTube's iframe (and its scripts) only load after the click.
+  // youtube-nocookie.com is YouTube's privacy-enhanced mode: it stores nothing
+  // about the visitor until the video plays. autoplay=1 because they already clicked play.
   document.querySelectorAll<HTMLElement>("[data-video]").forEach((screen) => {
     // The whole 16:9 box is the tap target, not just the button.
     screen.addEventListener("click", () => {
