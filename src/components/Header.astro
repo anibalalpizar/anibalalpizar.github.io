@@ -22,6 +22,7 @@ const blogCurrent = page === "blog" || page === "post"
 <header class="header">
   <Marks edge="bottom" />
   {
+    // On the home page the logo scrolls back to the top; elsewhere it opens the home page.
     page === "home" ? (
       <a href={`${home}#top`} class="logo" data-scroll-to="top">
         Aníbal
@@ -35,6 +36,8 @@ const blogCurrent = page === "blog" || page === "post"
   <nav class="nav" aria-label={t.ariaMain}>
     <div class="links">
       {
+        // Links to home page sections. On the home page Layout.astro scrolls to them
+        // smoothly (data-scroll-to); from any other page they open home at that section.
         sections.filter((section) => section.nav).map(({ id, key }) => {
           const current = id === currentSection
           // On /projects, "Projects" goes back to the top of that page.
@@ -60,6 +63,7 @@ const blogCurrent = page === "blog" || page === "post"
       </a>
       <span class="divider" aria-hidden="true"></span>
     </div>
+    {/* Buttons, not links: switching saves the choice and keeps the scroll position (src/scripts/lang.ts). */}
     <div class="languages" role="group" aria-label={t.ariaLang}>
       {
         (["en", "es"] as const).map((option) => (
