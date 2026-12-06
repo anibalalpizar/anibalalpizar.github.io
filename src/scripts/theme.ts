@@ -18,7 +18,10 @@ export function setTheme(theme: Theme) {
   } catch {}
 }
 
-/** Centre of the header's theme button, where the new theme spreads from. */
+/**
+ * Centre of the header's theme button, where the new theme spreads from. If the
+ * button has no size (hidden), the top-right corner, where it usually is.
+ */
 function buttonCenter() {
   const box = document.querySelector("[data-theme-toggle]")?.getBoundingClientRect()
   return box && box.width ? { x: box.left + box.width / 2, y: box.top + box.height / 2 } : { x: innerWidth - 40, y: 28 }
@@ -38,6 +41,7 @@ export function switchTheme(theme: Theme) {
     return
   }
   const { x, y } = buttonCenter()
+  // Distance to the farthest corner of the screen, so the circle ends covering all of it.
   const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
   root.classList.add("theme-transition")
   const transition = document.startViewTransition(() => setTheme(theme))
