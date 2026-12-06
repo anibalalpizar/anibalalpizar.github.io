@@ -228,6 +228,17 @@ const shareImage = new URL(ogImage.path, SITE_URL).href
 </script>
 
 <style is:global>
+  /* The whole palette. Dark is the default; light only applies after the visitor
+     picks it (data-theme="light"). What the less obvious ones are for:
+       --line-inv  lines on the inverted Contact block, which uses --fg as its background
+       --cross     the "+" corner marks (Marks, Detail) and the terminal's window dots
+       --guide     the hero's crosshair lines that follow the mouse
+       --hover     background of whatever is under the pointer
+       --active    background of the chosen option (current language, ⌘K selection)
+       --surface   panels that sit above the page: code blocks, ⌘K menu, terminal
+       --glass     the sticky header, see-through with a blur behind it
+       --overlay   the dimmed page behind the ⌘K menu and the terminal
+       --dim       opacity for secondary text, kept high enough for 4.5:1 contrast */
   :root {
     --bg: #000000;
     --fg: #ededed;
