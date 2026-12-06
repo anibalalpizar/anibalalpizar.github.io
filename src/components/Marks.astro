@@ -23,6 +23,8 @@ const { edge = "top" } = Astro.props
       linear-gradient(var(--cross), var(--cross)) center / 100% 1px no-repeat;
   }
 
+  /* An 11px mark centred on a 1px line. The section's own rule sits inside it
+     (0 to 1px), so -5px; the frame's side borders sit just outside (-1 to 0px), so -6px. */
   .top {
     top: -5px;
   }
