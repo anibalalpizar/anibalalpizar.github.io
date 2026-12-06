@@ -12,6 +12,8 @@ import {
 import { L, localePath, type Lang } from "../i18n/ui"
 
 const abs = (path: string) => new URL(path, SITE_URL).href
+// Every page repeats the person and the website with these same @ids, so search
+// engines join them into one person and one site instead of one per page.
 const PERSON_ID = abs("/#person")
 const WEBSITE_ID = abs("/#website")
 
@@ -23,6 +25,7 @@ function person(lang: Lang) {
     name: FULL_NAME,
     url: abs("/"),
     image: abs("/logo.jpg"),
+    // The job with no end date. Fields left undefined are dropped from the JSON.
     jobTitle: current ? L(current.role, lang) : undefined,
     worksFor: current ? { "@type": "Organization", name: L(current.company, lang) } : undefined,
     address: {
