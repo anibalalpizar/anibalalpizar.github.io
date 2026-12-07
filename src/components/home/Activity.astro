@@ -346,6 +346,7 @@ const weekText = (week: { start: string; downloads: number }) =>
   const section = document.querySelector<HTMLElement>("#activity")
   const strings: Record<string, string> = JSON.parse(section?.dataset.strings ?? "{}")
   const number = new Intl.NumberFormat(strings.locale)
+  // Picks "download" or "downloads" by each language's own plural rules.
   const plural = new Intl.PluralRules(strings.locale)
   const count = (n: number, one: string, other: string) =>
     `${number.format(n)} ${plural.select(n) === "one" ? one : other}`
@@ -384,6 +385,7 @@ const weekText = (week: { start: string; downloads: number }) =>
       const day = (event.target as Element).closest<HTMLElement>("td[data-level]")
       if (day) show(day)
     })
+    // A frame later, once focus has landed: moving to the next day keeps the readout.
     calendar.addEventListener("focusout", () => requestAnimationFrame(reset))
 
     calendar.addEventListener("keydown", (event) => {
@@ -400,6 +402,7 @@ const weekText = (week: { start: string; downloads: number }) =>
       if (!(event.key in moves)) return
       event.preventDefault()
       const next = days[Math.min(days.length - 1, Math.max(0, current + moves[event.key]))]
+      // Only the focused day is in the tab order, so Tab leaves the grid in one press.
       days[current].removeAttribute("tabindex")
       next.tabIndex = 0
       next.focus()
@@ -411,6 +414,7 @@ const weekText = (week: { start: string; downloads: number }) =>
   const trend = section?.querySelector<HTMLElement>("[data-trend]")
   if (trend) {
     const weeks: { start: string; downloads: number }[] = JSON.parse(trend.dataset.weeks!)
+    // The top of the scale, computed at build time with the gridlines.
     const top = Number(trend.dataset.top)
     const plot = trend.querySelector<HTMLElement>("[data-plot]")!
     const crosshair = trend.querySelector<HTMLElement>("[data-crosshair]")!
