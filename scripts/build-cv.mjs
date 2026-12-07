@@ -33,6 +33,7 @@ const server = createServer(async (request, response) => {
   const file = normalize(join(root, path.endsWith("/") ? `${path}index.html` : path))
   let body
   try {
+    // A path with ../ can't read files outside the folder.
     if (!file.startsWith(normalize(root))) throw new Error("outside dist")
     body = await readFile(file)
   } catch {
@@ -41,6 +42,7 @@ const server = createServer(async (request, response) => {
   response.writeHead(200, { "Content-Type": types[extname(file)] ?? "application/octet-stream" })
   response.end(body)
 })
+// Port 0: the system picks a free one, so it never clashes with a dev server.
 await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve))
 const base = `http://127.0.0.1:${server.address().port}`
 
@@ -56,8 +58,11 @@ try {
     const page = await browser.newPage()
     const response = await page.goto(base + path, { waitUntil: "networkidle0" })
     if (!response?.ok()) throw new Error(`build-cv: ${path} returned ${response?.status()}`)
+    // Otherwise the PDF can come out in a fallback font.
     await page.evaluate(() => document.fonts.ready)
     const target = await page.$eval('meta[name="cv-pdf"]', (meta) => meta.content)
+    // Page size from the CSS @page rule; backgrounds kept; tagged, so screen readers
+    // and copy-paste follow the headings and reading order.
     const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true, tagged: true })
     const out = join(root, target)
     await mkdir(dirname(out), { recursive: true })
