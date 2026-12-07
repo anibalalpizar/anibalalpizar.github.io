@@ -7,17 +7,22 @@ import { Resvg } from "@resvg/resvg-js"
 import satori from "satori"
 import { SITE_URL } from "../data/site"
 
+// The static .woff files, not the variable font the site uses: satori reads
+// TTF, OTF and WOFF but not WOFF2, and doesn't handle variable fonts.
 const require = createRequire(import.meta.url)
 const fontFile = (weight: 400 | 600) =>
   readFile(require.resolve(`@fontsource/geist-mono/files/geist-mono-latin-${weight}-normal.woff`))
 
 const WIDTH = 1200
 const HEIGHT = 630
+// Always the dark theme: a preview can't know the visitor's choice, and dark is the default.
 const LINE = "#262626"
 const MARK = "#6b6b6b"
 const MUTED = "#a1a1a1"
 const FG = "#ededed"
 
+// Satori takes the shape React elements have, so no JSX is needed. It also
+// requires display: flex on any div with more than one child, so every div gets it.
 type Node = { type: string; props: Record<string, unknown> }
 const el = (style: Record<string, unknown>, children?: unknown): Node => ({
   type: "div",
@@ -118,5 +123,6 @@ export async function renderOgImage({
       { name: "Geist Mono", data: await fontFile(600), weight: 600, style: "normal" },
     ],
   })
+  // Satori draws an SVG; social networks want a PNG.
   return new Resvg(svg, { fitTo: { mode: "width", value: WIDTH } }).render().asPng()
 }
