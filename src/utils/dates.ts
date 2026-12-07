@@ -24,6 +24,7 @@ export function monthsSince(startDate: string, lang: Lang, now = new Date()) {
 export function timeAgo(date: string, lang: Lang, now = new Date()) {
   const d = parse(date)
   let months = (now.getFullYear() - d.getFullYear()) * 12 + (now.getMonth() - d.getMonth())
+  // March 20 to April 10 is a new calendar month but not a whole one yet.
   if (now.getDate() < d.getDate()) months--
   months = Math.max(0, months)
   const years = Math.floor(months / 12)
@@ -59,6 +60,8 @@ export function formatDate(date: string, lang: Lang) {
   })
 }
 
+// Seconds per unit, largest first; a year is 365 days and a month 30, close enough
+// for "3 months ago". The first unit the gap reaches is the one shown.
 const UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
   ["year", 31_536_000],
   ["month", 2_592_000],
@@ -71,6 +74,7 @@ const UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
 /** "3 hours ago" / "hace 3 horas", "yesterday" / "ayer", for an ISO date and time. */
 export function relativeTime(iso: string, lang: Lang, now = new Date()) {
   const seconds = (Date.parse(iso) - now.getTime()) / 1000
+  // numeric: "auto" says "yesterday" rather than "1 day ago".
   const format = new Intl.RelativeTimeFormat(LOCALES[lang], { numeric: "auto" })
   const [unit, size] = UNITS.find(([, size]) => Math.abs(seconds) >= size) ?? UNITS.at(-1)!
   return format.format(Math.round(seconds / size), unit)
