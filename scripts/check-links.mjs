@@ -15,6 +15,7 @@ const walk = (dir) =>
   readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
     entry.isDirectory() ? walk(join(dir, entry.name)) : [join(dir, entry.name)]
   )
+// Attribute values come HTML-escaped (the ⌘K menu's JSON is full of &quot;).
 const decode = (s) => s.replace(/&#34;|&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&")
 
 /** "/blog/" → dist/blog/index.html; "/rss.xml" → dist/rss.xml. */
@@ -33,11 +34,14 @@ for (const file of pages) {
   const page = "/" + relative(root, file).replace(/\\/g, "/").replace(/index\.html$/, "")
   const targets = new Set()
 
+  // content= covers <meta> tags (preview image, canonical); data-href is the
+  // language switch, data-home the ⌘K menu's home. "//host" links are other sites.
   for (const [, value] of html.matchAll(/(?:href|src|content|data-href|data-home)="([^"]*)"/g)) {
     const link = decode(value)
     if (link.startsWith("/") && !link.startsWith("//")) targets.add(link)
     else if (link.startsWith(origin + "/")) targets.add(link.slice(origin.length))
   }
+  // The ⌘K menu's destinations, kept as JSON in one attribute.
   const items = html.match(/data-items="([^"]*)"/)
   if (items) for (const item of JSON.parse(decode(items[1]))) if (item.target?.startsWith("/")) targets.add(item.target)
 
@@ -51,6 +55,7 @@ for (const file of pages) {
 }
 
 console.log(`${pages.length} pages, ${checked} internal links checked`)
+// Missing slashes are only reported: the link still works, one redirect later.
 if (noSlash.length) console.log(`\nLinks without the trailing slash:\n  ${noSlash.join("\n  ")}`)
 if (broken.length) {
   console.log(`\nBroken links:\n  ${broken.join("\n  ")}`)
