@@ -3,8 +3,14 @@ export type Lang = "en" | "es"
 /** A value that is either shared by both languages or given per language. */
 export type Localized<T = string> = T | { en: T; es: T }
 
+/** How dates, times and numbers are written: US English and Costa Rica's Spanish. */
 export const locales: Record<Lang, string> = { en: "en-US", es: "es-CR" }
 
+/**
+ * The value for one language: `{ en, es }` gives its `lang` side, anything else
+ * is shared and comes back as it is. Both keys are checked so an object that is
+ * itself the value (a `{ en }` alone, say) isn't mistaken for a translation.
+ */
 export function L<T>(value: Localized<T>, lang: Lang): T {
   if (value && typeof value === "object" && "en" in value && "es" in value) {
     return (value as { en: T; es: T })[lang]
