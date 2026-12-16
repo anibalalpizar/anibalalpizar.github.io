@@ -370,6 +370,8 @@ const page = {
   /** The command a typo most likely meant ("hepl" → "help"), if any is close. */
   function closest(word: string) {
     // Edits needed to turn a into b; two swapped letters count as one.
+    // d[i][j] is that number for the first i letters of a and the first j of b,
+    // so each cell builds on the ones before it and the last is the answer.
     const distance = (a: string, b: string) => {
       const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)])
       for (let j = 1; j <= b.length; j++) d[0][j] = j
@@ -384,6 +386,8 @@ const page = {
       }
       return d[a.length][b.length]
     }
+    // One edit allowed in short words, two in longer ones: with more, anything
+    // would look like a command. Once a name fits, only a closer one replaces it.
     let best: string | undefined
     let bestDistance = word.length < 5 ? 1 : 2
     for (const name of Object.keys(commands)) {
