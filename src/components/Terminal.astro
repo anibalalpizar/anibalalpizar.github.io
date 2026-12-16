@@ -177,6 +177,8 @@ const page = {
       }))
   }
 
+  // What `open` can find. cv and cd pick the CV, home, blog and projects by their
+  // position (targets[3] to targets[6]): add new entries after RSS, not before.
   const makeTargets = (): Target[] => [
     { names: ["github"], label: "GitHub", href: data.links.github, external: true },
     { names: ["linkedin"], label: "LinkedIn", href: data.links.linkedin, external: true },
@@ -202,6 +204,7 @@ const page = {
     })),
   ]
 
+  /** Targets with exactly that name; if there are none, those whose name contains it. */
   function find(query: string): Target[] {
     const q = normalize(query)
     if (!q) return []
