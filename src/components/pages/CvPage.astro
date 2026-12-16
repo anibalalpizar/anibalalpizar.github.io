@@ -36,9 +36,11 @@ const text = {
   },
 }[lang]
 
+// Noon and UTC on both sides, so a date on the 1st can't print as the month before.
 const month = new Intl.DateTimeFormat(locales[lang], { month: "short", year: "numeric", timeZone: "UTC" })
 const when = (date: string | null) => (date ? month.format(new Date(`${date}T12:00:00Z`)) : text.present)
 const site = (path: string) => new URL(path, SITE_URL).href
+/** A link as it reads on paper: "https://www.github.com/x/" → "github.com/x". */
 const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")
 
 const current = experience.find((job) => job.endDate == null)
@@ -169,6 +171,9 @@ const today = new Date().toISOString().slice(0, 10)
 </html>
 
 <style is:global>
+  /* Made for paper: sizes in pt and mm, and fixed light colours instead of the
+     site's theme. The 26mm + 10pt column repeats in jobs, skills and education, so
+     their text lines up down the page. */
   @page {
     size: Letter;
     margin: 14mm 15mm 12mm;
@@ -184,6 +189,7 @@ const today = new Date().toISOString().slice(0, 10)
     line-height: 1.5;
     color: #0a0a0a;
     background: #ffffff;
+    /* Print the colours as they are; browsers may alter them to save ink. */
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
