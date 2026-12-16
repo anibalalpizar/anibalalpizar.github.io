@@ -290,6 +290,10 @@ const items = [
       .map(({ item }) => item)
   }
 
+  /**
+   * Recomputes the results. `resetActive: false` is for when the pages' text
+   * arrives while someone is already searching: their chosen result stays.
+   */
   function filter(resetActive = true) {
     const query = fold(input.value.trim().replace(/\s+/g, " "))
     const all = allItems()
@@ -369,6 +373,11 @@ const items = [
     setActive(active)
   }
 
+  /**
+   * Marks a result as chosen. Focus never leaves the search box, so typing keeps
+   * working; aria-activedescendant is what tells screen readers which result it is.
+   * `reveal` scrolls to it: for the arrow keys only, not for the mouse.
+   */
   function setActive(index: number, reveal = false) {
     active = index
     list.querySelectorAll<HTMLElement>(".item").forEach((el, i) => {
