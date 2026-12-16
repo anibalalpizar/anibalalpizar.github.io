@@ -26,6 +26,7 @@ const read = `${post.minutes} ${t.minRead}`
 
 // Previous / Next in the order of the list: "Previous" is the newer post.
 const index = posts.findIndex((other) => other.id === post.id)
+/** The post before (-1) or after (1) this one; undefined at the ends, where its link isn't shown. */
 const neighbor = (offset: number) => {
   const other = posts[index + offset]
   return (

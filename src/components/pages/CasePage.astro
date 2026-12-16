@@ -28,6 +28,7 @@ const index = studies.findIndex((job) => job.id === exp)
 const job = studies[index]
 if (!job) throw new Error(`${entry.id}: no Experience row with id "${exp}" and a casePath`)
 
+/** The case study before (-1) or after (1) this one; undefined at the ends, where its link isn't shown. */
 const neighbor = (offset: number) => {
   const other = studies[index + offset]
   return (
