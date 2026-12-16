@@ -238,8 +238,10 @@ const items = [
     return new RegExp(chars.join("\\.?"), flags)
   }
 
-  /** Posts, cases and projects whose text has every word of the query. */
-  /** `exclude`: titles already in the results, so a page doesn't show up twice. */
+  /**
+   * Posts, cases and projects whose text has every word of the query, the best
+   * six first. `exclude`: titles already in the results, so a page doesn't show up twice.
+   */
   function textResults(query: string, exclude: Set<string>): Item[] {
     const words = query.split(/\s+/).map((word) => pattern(word))
     const whole = pattern(query)
@@ -265,7 +267,8 @@ const items = [
       const before = (from > 0 ? "…" : "") + page.text.slice(from, start)
       const after = page.text.slice(end, end + 80)
 
-      // "-" ends a text directive, so it's escaped too.
+      // #:~:text= makes the browser scroll to those words and highlight them.
+      // "-" has a meaning of its own there, so it's escaped too.
       const fragment = encodeURIComponent(match).replace(/-/g, "%2D")
       found.push({
         item: {
@@ -276,6 +279,7 @@ const items = [
           target: `${page.url}${page.url.includes("#") ? "" : "#"}:~:text=${fragment}`,
           snippet: { before, match, after },
         },
+        // The whole phrase beats any number of loose words; then, more mentions first.
         rank: (phrase ? 1000 : 0) + (text.match(first)?.length ?? 0),
       })
     }
