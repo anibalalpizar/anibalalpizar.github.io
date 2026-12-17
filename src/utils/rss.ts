@@ -12,6 +12,8 @@ import { getPosts } from "./posts"
  * A post's HTML as the page shows it, cleaned up for feed readers: no scripts,
  * buttons, decorations, classes or styles, and every link and image absolute.
  */
+// The order matters: the first steps find things by their class or aria-hidden,
+// so the step that removes those attributes has to come after them.
 function forFeed(html: string, url: string) {
   let figure = 0
   const absolute = (path: string) => new URL(path, url).href
