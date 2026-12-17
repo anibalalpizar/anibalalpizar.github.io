@@ -45,6 +45,7 @@ const weekdays = Array.from({ length: 7 }, (_, row) => ({
 }))
 
 if (contributions) {
+  // Empty cells before the first day if it isn't a Sunday, so each weekday keeps its row.
   const offset = utc(contributions.days[0].date).getUTCDay()
   contributions.days.forEach((day, i) => {
     const week = (weeks[Math.floor((i + offset) / 7)] ??= Array(7).fill(null))
@@ -76,6 +77,8 @@ const trend = npm && (() => {
   const x = (i: number) => (i / (values.length - 1)) * 100
   const y = (v: number) => 100 - (v / top) * 100
   const line = values.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(2)} ${y(v).toFixed(2)}`).join(" ")
+  // Weeks are kept when their month differs from the one before. The first is
+  // dropped: the year usually starts mid-month, and its name would sit on the edge.
   // Month names along the bottom, one every three months.
   let seen = -1
   const labels = npm.weeks
