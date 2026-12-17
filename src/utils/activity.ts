@@ -64,6 +64,7 @@ async function request(url: string, headers: Record<string, string> = {}) {
       })
       if (response.ok) return response
       problem = `${response.status} ${response.statusText}`
+      // Trying again won't fix a 404 or a 403: count this as the last attempt.
       if (response.status !== 429 && response.status < 500) attempt = 3
     } catch (error) {
       problem = (error as Error).message
@@ -97,6 +98,7 @@ async function loadContributions(): Promise<Contributions> {
     days.push({ date, count, level })
   }
   days.sort((a, b) => a.date.localeCompare(b.date))
+  // A full year, with some slack. Fewer means the page changed and only part of it was read.
   if (days.length < 360) throw new Error(`only ${days.length} days found`)
 
   let longestStreak = 0
@@ -161,6 +163,7 @@ async function loadNpm(): Promise<Npm> {
   const byDay = new Map<string, number>()
   const last = isoDay(Date.now() - DAY)
   for (let start = created.sort()[0]; start <= last; ) {
+    // Both ends are included, so start + 364 is 365 days; the next request starts a day later.
     const end = isoDay(Math.min(dayTime(start) + 364 * DAY, dayTime(last)))
     const body: Range | Record<string, Range | null> = await (
       await request(`https://api.npmjs.org/downloads/range/${start}:${end}/${PACKAGES.join(",")}`)
