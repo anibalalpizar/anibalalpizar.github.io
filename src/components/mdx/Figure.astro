@@ -30,6 +30,7 @@ const images = import.meta.glob<{ default: ImageMetadata }>(
   "/src/assets/**/*.{jpg,jpeg,png,webp}",
   { eager: true }
 )
+// A wrong path stops the build, rather than publishing a post with a missing image.
 const image = images[`/src/assets/${src}`]?.default
 if (!image) throw new Error(`Figure: no image at src/assets/${src}`)
 
@@ -115,6 +116,7 @@ const sizes = bleed ? "(min-width: 1120px) 1118px, 100vw" : `min(${displayWidth}
   // On larger screens the image opens over the page instead of in a new tab;
   // the dialog links to the original file too. Phones keep the new tab, where
   // the original can be pinched to read small text.
+  // One dialog for every figure, created on the first click and refilled each time.
   let dialog: HTMLDialogElement | undefined
 
   function lightbox() {
@@ -176,6 +178,8 @@ const sizes = bleed ? "(min-width: 1120px) 1118px, 100vw" : `min(${displayWidth}
     gap: 16px;
   }
 
+  /* Only while open: display: flex on .lightbox itself would override the
+     browser's own rule that hides a closed dialog. */
   :global(.lightbox[open]) {
     display: flex;
   }
